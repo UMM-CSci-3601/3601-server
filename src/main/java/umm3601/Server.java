@@ -13,6 +13,7 @@ import io.javalin.Javalin;
 import io.javalin.config.RoutesConfig;
 import io.javalin.http.InternalServerErrorResponse;
 import io.javalin.json.JavalinJackson3;
+import io.javalin.router.exception.HttpResponseExceptionMapper;
 
 /**
  * The class used to configure and start a Javalin server.
@@ -27,7 +28,7 @@ public class Server {
 
   // The `controllers` field is an array of all the `Controller` implementations
   // for the server. This is used to add routes to the server.
-  private Controller[] controllers;
+  private final Controller[] controllers;
 
   /**
    * Construct a `Server` object that we'll use (via `startServer()`) to configure
@@ -97,15 +98,14 @@ public class Server {
    * Configure the Javalin server. This includes
    *
    * - Adding a route overview plugin to make it easier to see what routes
-   * are available.
-   * - Setting it up to shut down gracefully if it's killed or if the
-   * JVM is shut down.
+   *   are available.
    * - Setting up a handler for uncaught exceptions to return an HTTP 500
-   * error.
+   *   error.
+   * - Configuring JSON (de)serialization (with `JavalinJackson3`).
    *
    * @return The Javalin server instance
    */
-  private Javalin configureJavalin() {
+  Javalin configureJavalin() {
     /*
      * Create a Javalin server instance. We're using the "create" method
      * rather than the "start" method here because we want to set up some
@@ -139,7 +139,7 @@ public class Server {
       // caught here so you'd know about them and could try to address
       // them.
       config.routes.exception(Exception.class, (e, ctx) -> {
-        throw new InternalServerErrorResponse(e.toString());
+        HttpResponseExceptionMapper.INSTANCE.handle(new InternalServerErrorResponse(e.toString()), ctx);
       });
 
       /*
@@ -174,7 +174,7 @@ public class Server {
    *
    * @param routes The Javalin `RoutesConfig` object to add routes to
    */
-  private void configRoutes(RoutesConfig routes) {
+  void configRoutes(RoutesConfig routes) {
     // Add the routes for each of the implementations of `Controller` in the
     // `controllers` array.
     for (Controller controller : controllers) {

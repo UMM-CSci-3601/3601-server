@@ -180,7 +180,7 @@ class UserControllerSpec {
 
   // Confirm that the expected set of routes were added by
   // `userController.addRoutes(routes)`. This confirms that
-  // we cna:
+  // we can:
   //   - GET a list of all the `User`s ("/api/users")
   //   - GET a `User` by ID ("/api/users/{id}")
   //   - GET all the users for a given company

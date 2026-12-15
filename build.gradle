@@ -35,13 +35,13 @@ dependencies {
   implementation 'io.javalin:javalin:7.3.0'
 
   // Mongo DB Driver for Java
-  implementation 'org.mongodb:mongodb-driver-sync:5.7.1'
+  implementation 'org.mongodb:mongodb-driver-sync:5.17.0'
 
   // MongoJack, MongoDB integration for Jackson
   implementation 'org.mongojack:mongojack:6.0.1'
 
   // Simple Logging Facade for Java
-  implementation 'org.slf4j:slf4j-simple:2.0.18'
+  implementation 'org.slf4j:slf4j-simple:2.0.20'
 
   // JUnit Jupiter API for testing.
   testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.3'

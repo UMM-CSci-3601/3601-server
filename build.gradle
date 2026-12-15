@@ -12,10 +12,13 @@ plugins {
   id 'checkstyle'
 }
 
-// Build and run the project with Java 21
+// If we update this version, make sure to also update
+// the version in `.github/dependabot.yml` and `server/Dockerfile`
+// so they all match.
+// Build and run the project with Java 25
 java {
   toolchain {
-    languageVersion = JavaLanguageVersion.of(21)
+    languageVersion = JavaLanguageVersion.of(25)
   }
 }
 
